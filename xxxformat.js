@@ -20,10 +20,7 @@
             r,
             g,
             b,
-            thisStitchJump = 0,
-            lastStitch = 0,
-            secondLast = 0,
-            thread;
+            thisStitchJump = 0;
 
         if (!pattern) {
             embLog("format-xxx.c readXxx(), pattern argument is null\n");
@@ -82,19 +79,6 @@
                 dy = xxxDecodeByte(b1);
             }
             pattern.addStitchRel(dx, dy, flags, true);
-        }
-        lastStitch = pattern.stitchList;
-        secondLast = 0;
-        if (lastStitch) {
-            while (lastStitch.next !== null) {
-                secondLast = lastStitch;
-                lastStitch = lastStitch.next;
-            }
-            if ((!pattern.stitchList) && lastStitch.stitch.flags == global.stitchTypes.stop && secondLast) {
-                lastStitch = 0;
-                secondLast.next = NULL;
-                pattern.changeColor(pattern, pattern.currentColorIndex - 1);
-            }
         }
         pattern.addStitchRel(0, 0, global.stitchTypes.end, true);
         pattern.invertPatternVertical();

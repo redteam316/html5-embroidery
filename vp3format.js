@@ -114,7 +114,7 @@
             r = file.getUint8();
             g = file.getUint8();
             b = file.getUint8(); // added this
-            pattern.addColor(new Color(r,b,g, ""));
+            pattern.addColor(new Color(r,g,b, ""));
             file.seek(file.tell() + 6 * tableSize - 1); // changed this
 
             str1 = vp3ReadString(file);
