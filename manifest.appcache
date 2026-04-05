@@ -1,11 +1,22 @@
 CACHE MANIFEST
-# version 1
-CACHE
-dstformat.js
-expformat.js
-jefformat.js
-jdataview.js
+# version 2
+
+CACHE:
+index.html
 main.js
 pattern.js
+jdataview.js
+dstformat.js
+expformat.js
+exyformat.js
+jefformat.js
+pcsformat.js
+pecformat.js
 pesformat.js
+sewformat.js
 vp3format.js
+xxxformat.js
+zskformat.js
+
+NETWORK:
+*

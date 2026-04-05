@@ -1,6 +1,6 @@
 (function (global) {
 	"use strict";
-    Color = global.Color;
+    var Color = global.Color;
     
     function pcsDecode(a1, a2, a3) {
         var res = a1 + (a2 << 8) + (a3 << 16);
@@ -39,15 +39,14 @@
             r,
             g,
             b,
-            b = [],
+            bytes = [],
             dx = 0,
             dy = 0,
             flags = 0,
             st = 0,
             version,
             hoopSize,
-            colorCount,
-            t = { color: {}};
+            colorCount;
         if (!pattern) {
             embLog("format-pcs.c readPcs(), pattern argument is null\n");
             return 0;
@@ -79,24 +78,18 @@
             pattern.addColor(new Color(r,g,b,""));
             file.getUint8();
         }
-        if (allZeroColor) {
-            pattern.loadExternalColorFile(pattern, fileName);
-        }
         st = file.getUint16(file.tell(), true);
         /* READ STITCH RECORDS */
         for(i = 0; i < st; i += 1) {
             flags = global.stitchTypes.normal;
-            b = file.getBytes(9);
-            if ((b[8] & 0x01) == 0x01) {
+            bytes = file.getBytes(9);
+            if ((bytes[8] & 0x01) === 0x01) {
                 flags = global.stitchTypes.stop;
-            } else if ((b[8] & 0x04) === 0x04) {
+            } else if ((bytes[8] & 0x04) === 0x04) {
                 flags = global.stitchTypes.trim;
             }
-            else if(b[8] !== 0) {
-                /* TODO: ONLY INTERESTED IN THIS CASE TO LEARN MORE ABOUT THE FORMAT */
-            }
-            dx = pcsDecode(b[1], b[2], b[3]);
-            dy = pcsDecode(b[5], b[6], b[7]);
+            dx = pcsDecode(bytes[1], bytes[2], bytes[3]);
+            dy = pcsDecode(bytes[5], bytes[6], bytes[7]);
             if (dx === 0 && dy === 0) {
                 pattern.addStitchRel(dx, dy, flags, true);
             } else {
